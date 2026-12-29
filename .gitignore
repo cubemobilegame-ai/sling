@@ -1,0 +1,12 @@
+android/
+ios/
+build/
+.dart_tool/
+*.jks
+*.p8
+sekrety*
+KEYSTORE*
+__pycache__/
+slingshot-*
+*.keystore
+*.p12

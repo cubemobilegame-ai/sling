@@ -1,0 +1,31 @@
+{
+  "_info": "Slingshot: AdMob, konto pub-1846906730699281. Dopóki brakuje numeru aplikacji (admob_app_id, z tyldą ~), gra pokazuje reklamy testowe Google.",
+  "android": {
+    "admob_app_id": "",
+    "baner": "ca-app-pub-1846906730699281/3706322897",
+    "pelnoekranowa": "ca-app-pub-1846906730699281/8481659933",
+    "nagroda": "ca-app-pub-1846906730699281/3786213945",
+    "powrot": "ca-app-pub-1846906730699281/2674799489"
+  },
+  "ios": {
+    "admob_app_id": "",
+    "baner": "ca-app-pub-1846906730699281/2417291959",
+    "pelnoekranowa": "ca-app-pub-1846906730699281/1892200856",
+    "nagroda": "ca-app-pub-1846906730699281/9771312996",
+    "powrot": "ca-app-pub-1846906730699281/5356803148"
+  },
+  "test_android": {
+    "admob_app_id": "ca-app-pub-3940256099942544~3347511713",
+    "baner": "ca-app-pub-3940256099942544/9214589741",
+    "pelnoekranowa": "ca-app-pub-3940256099942544/1033173712",
+    "nagroda": "ca-app-pub-3940256099942544/5224354917",
+    "powrot": "ca-app-pub-3940256099942544/9257395921"
+  },
+  "test_ios": {
+    "admob_app_id": "ca-app-pub-3940256099942544~1458002511",
+    "baner": "ca-app-pub-3940256099942544/2435281174",
+    "pelnoekranowa": "ca-app-pub-3940256099942544/4411468910",
+    "nagroda": "ca-app-pub-3940256099942544/1712485313",
+    "powrot": "ca-app-pub-3940256099942544/5575463023"
+  }
+}

@@ -1,0 +1,38 @@
+name: sling
+description: "Slingshot (Cube Mobile Games)"
+publish_to: 'none'
+
+# Wersja widoczna dla graczy (1.0.0). Numer kompilacji (+1) GitHub ustawia sam przy każdej budowie.
+version: 1.0.0+1
+
+environment:
+  sdk: ^3.6.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  webview_flutter: ^4.13.0
+  webview_flutter_android: ^4.14.1
+  webview_flutter_wkwebview: ^3.23.0
+  app_tracking_transparency: ^2.0.6
+  google_mobile_ads: ^9.1.0
+  shared_preferences: ^2.3.3
+  in_app_review: ^2.0.10
+
+dev_dependencies:
+  flutter_launcher_icons: ^0.14.4
+
+flutter:
+  uses-material-design: true
+  assets:
+    - config/reklamy.json
+    - assets/web/
+
+flutter_launcher_icons:
+  android: true
+  ios: false
+  remove_alpha_ios: true
+  image_path: "assets/icon/icon.png"
+  adaptive_icon_background: "assets/icon/icon_background.png"
+  adaptive_icon_foreground: "assets/icon/icon_foreground.png"
+  min_sdk_android: 23
