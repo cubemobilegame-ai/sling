@@ -109,7 +109,7 @@ for loc, t in T.items():
 # 3) wiek – wszystko „brak” (gra bez przemocy, bez czatu, bez zakupów)
 ad = api("GET", f"/v1/appInfos/{IID}/ageRatingDeclaration")
 if "_err" not in ad and ad.get("data"):
-    AID = ad["data"]["id"]; cur = ad["data"]["attributes"]
+    AID = ad["data"]["id"]; cur = ad["data"]["attributes"]; print("   pola wieku:", {k: v for k, v in cur.items()})
     att = {k: "NONE" for k in ["alcoholTobaccoOrDrugUseOrReferences", "contests", "gamblingSimulated", "gunsOrOtherWeapons",
            "medicalOrTreatmentInformation", "profanityOrCrudeHumor", "sexualContentGraphicAndNudity", "sexualContentOrNudity",
            "horrorOrFearThemes", "matureOrSuggestiveThemes", "violenceCartoonOrFantasy", "violenceRealistic",
@@ -120,13 +120,14 @@ if "_err" not in ad and ad.get("data"):
     att["advertising"] = True
     att = {k: v for k, v in att.items() if k in cur}
     r = api("PATCH", f"/v1/ageRatingDeclarations/{AID}", {"data": {"type": "ageRatingDeclarations", "id": AID, "attributes": att}})
+    if "_err" in r: print("   wiek (całość):", " ".join(r["_body"].split())[:600])
     if "_err" in r:  # inna wersja pól formularza: pole po polu, z nowszymi nazwami odpowiedzi
         bad = []
         for k, v in att.items():
             for vv in ([v, "INFREQUENT"] if v == "INFREQUENT_OR_MILD" else [v]):
                 q = api("PATCH", f"/v1/ageRatingDeclarations/{AID}", {"data": {"type": "ageRatingDeclarations", "id": AID, "attributes": {k: vv}}})
                 if "_err" not in q: break
-            else: bad.append(k)
+            else: bad.append(k); print("   wiek", k, "→", " ".join(q["_body"].split())[-260:])
         r = {} if not bad else {"_err": "pola do ręcznego uzupełnienia", "_body": ", ".join(bad)}
     print("kategoria wiekowa:", ok(r))
 
@@ -178,6 +179,10 @@ for loc, lz in have_v.items():
     for dtype, pref in [("APP_IPHONE_67", "iphone"), ("APP_IPAD_PRO_3GEN_129", "ipad")]:
         files = sorted(src.glob(f"{pref}_*.jpg"))
         if files: print(f"  zrzuty {loc} {pref}:", upload_set(lz["id"], dtype, files))
+
+# 5b) język główny: angielski (kraje bez własnego tłumaczenia zobaczą wersję angielską)
+if app["data"]["attributes"].get("primaryLocale") != "en-US":
+    print("język główny → angielski:", ok(api("PATCH", f"/v1/apps/{APP}", {"data": {"type": "apps", "id": APP, "attributes": {"primaryLocale": "en-US"}}})))
 
 # 6) dane do recenzji Apple
 rd = api("GET", f"/v1/appStoreVersions/{VID}/appStoreReviewDetail")
@@ -240,5 +245,12 @@ elif "_err" not in g:
 if inner:
     t = api("GET", f"/v1/betaGroups/{inner[0]['id']}/betaTesters?limit=50")
     print("TestFlight: testerów w grupie:", len(t.get("data", [])))
+    if "_err" not in t and not t.get("data"):  # właściciel konta jako pierwszy tester
+        us = api("GET", "/v1/users?limit=200"); own = [u for u in us.get("data", []) if "ACCOUNT_HOLDER" in (u["attributes"].get("roles") or [])]
+        if own:
+            a = own[0]["attributes"]
+            q = api("POST", "/v1/betaTesters", {"data": {"type": "betaTesters", "attributes": {"email": a["username"], "firstName": a.get("firstName"), "lastName": a.get("lastName")}, "relationships": {"betaGroups": {"data": [{"type": "betaGroups", "id": inner[0]["id"]}]}}}})
+            print("TestFlight: właściciel konta dodany:", "ok" if "_err" not in q else f"BŁĄD {q['_err']}")
+        else: print("TestFlight: nie mogę odczytać listy osób", us.get("_err", ""))
     if bid and not inner[0]["attributes"].get("hasAccessToAllBuilds"):
         print("TestFlight: build dodany do grupy:", ok(api("POST", f"/v1/betaGroups/{inner[0]['id']}/relationships/builds", {"data": [{"type": "builds", "id": bid}]})))
