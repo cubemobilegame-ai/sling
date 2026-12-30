@@ -116,19 +116,15 @@ if "_err" not in ad and ad.get("data"):
            "violenceRealisticProlongedGraphicOrSadistic"]}
     att.update({k: False for k in ["gambling", "unrestrictedWebAccess", "lootBox", "messagingAndChat", "userGeneratedContent",
                 "parentalControls", "ageAssurance", "healthOrWellnessTopics"]})
-    att.update({k: "INFREQUENT_OR_MILD" for k in ["violenceCartoonOrFantasy", "alcoholTobaccoOrDrugUseOrReferences", "horrorOrFearThemes"]})
+    att.update({k: "INFREQUENT_OR_MILD" for k in ["violenceCartoonOrFantasy", "alcoholTobaccoOrDrugUseOrReferences", "horrorOrFearThemes", "gunsOrOtherWeapons"]})
+    att.update({k: False for k in ["socialMedia", "datingAndRelationships", "sharedLocation"]})
     att["advertising"] = True
     att = {k: v for k, v in att.items() if k in cur}
     r = api("PATCH", f"/v1/ageRatingDeclarations/{AID}", {"data": {"type": "ageRatingDeclarations", "id": AID, "attributes": att}})
     if "_err" in r: print("   wiek (całość):", " ".join(r["_body"].split())[:600])
-    if "_err" in r:  # inna wersja pól formularza: pole po polu, z nowszymi nazwami odpowiedzi
-        bad = []
-        for k, v in att.items():
-            for vv in ([v, "INFREQUENT"] if v == "INFREQUENT_OR_MILD" else [v]):
-                q = api("PATCH", f"/v1/ageRatingDeclarations/{AID}", {"data": {"type": "ageRatingDeclarations", "id": AID, "attributes": {k: vv}}})
-                if "_err" not in q: break
-            else: bad.append(k); print("   wiek", k, "→", " ".join(q["_body"].split())[-260:])
-        r = {} if not bad else {"_err": "pola do ręcznego uzupełnienia", "_body": ", ".join(bad)}
+    if "_err" in r and "INFREQUENT_OR_MILD" in r["_body"]:  # nowsze nazwy odpowiedzi
+        att = {k: ("INFREQUENT" if v == "INFREQUENT_OR_MILD" else v) for k, v in att.items()}
+        r = api("PATCH", f"/v1/ageRatingDeclarations/{AID}", {"data": {"type": "ageRatingDeclarations", "id": AID, "attributes": att}})
     print("kategoria wiekowa:", ok(r))
 
 # 4) opisy wersji
@@ -174,7 +170,7 @@ def upload_set(loc_id, dtype, files):
         n += 1
     return f"{n} zrzutów"
 
-for loc, lz in have_v.items():
+for loc, lz in ({} if os.environ.get("BEZ_ZRZUTOW") == "true" else have_v).items():
     src = SHOTS / ("pl" if loc == "pl" else "en-US")
     for dtype, pref in [("APP_IPHONE_67", "iphone"), ("APP_IPAD_PRO_3GEN_129", "ipad")]:
         files = sorted(src.glob(f"{pref}_*.jpg"))

@@ -7,6 +7,10 @@ on:
       build:
         description: 'Numer buildu do podpięcia'
         default: '4'
+      bez_zrzutow:
+        description: 'Pominąć zrzuty (już są wgrane)?'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -21,6 +25,7 @@ jobs:
       ASC_KEY_ID: ${{ secrets.ASC_KEY_ID }}
       ASC_KEY_P8: ${{ secrets.ASC_KEY_P8 }}
       BUILD: ${{ inputs.build }}
+      BEZ_ZRZUTOW: ${{ inputs.bez_zrzutow }}
     steps:
       - uses: actions/checkout@v4
       - name: Sklep
