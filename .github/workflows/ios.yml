@@ -8,6 +8,10 @@ on:
       wersja:
         description: 'Numer wersji (np. 1.0.0)'
         default: '1.0.0'
+      sklep:
+        description: 'Wgrać opisy, zrzuty i podpiąć build w App Store Connect?'
+        type: boolean
+        default: true
 
 permissions:
   contents: read
@@ -87,3 +91,7 @@ jobs:
           xcodebuild -exportArchive -archivePath "$RUNNER_TEMP/Sling.xcarchive" -exportPath "$RUNNER_TEMP/export" \
             -exportOptionsPlist "$RUNNER_TEMP/export.plist" $AUTH | tail -n 20
           echo "::notice::Build $BUILD (wersja $MARKETING_VERSION) wysłany do App Store Connect"
+
+      - name: Opisy, zrzuty, kategoria, podpięcie buildu, TestFlight
+        if: ${{ inputs.sklep }}
+        run: python3 -u ios-narzedzia/sklep.py "$KEY" sklep "$BUILD"
