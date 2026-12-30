@@ -20,8 +20,13 @@ sleep 6
 adb exec-out screencap -p > "$OUT/ekran-po-6s.png"
 sleep 14
 adb exec-out screencap -p > "$OUT/ekran-po-20s.png"
-adb shell input tap 540 700; sleep 2; adb shell input keyevent 4; sleep 6
-adb exec-out screencap -p > "$OUT/ekran-po-30s.png"
+for t in 45 75 105; do sleep 28; adb exec-out screencap -p > "$OUT/ekran-po-${t}s.png"; done
+# „Graj” i pierwszy strzał (ekran emulatora ma 320x640 px albo 1080x2400 px – liczymy z rozmiaru)
+SZ=$(adb shell wm size | tail -1 | grep -oE "[0-9]+x[0-9]+"); W=${SZ%x*}; H=${SZ#*x}
+adb shell input tap $((W/2)) $((H*74/100)); sleep 25
+adb exec-out screencap -p > "$OUT/ekran-gra.png"
+adb shell input swipe $((W/2)) $((H*62/100)) $((W/2)) $((H*75/100)) 900; sleep 14
+adb exec-out screencap -p > "$OUT/ekran-strzal.png"
 adb logcat -d > "$OUT/dziennik-pelny.txt"
 
 PID=$(adb shell pidof "$PKG" | tr -d '\r')
