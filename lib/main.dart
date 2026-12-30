@@ -342,7 +342,16 @@ class _GameScreenState extends State<GameScreen> with WidgetsBindingObserver {
           if (mounted) setState(() => _bannerLoaded = true);
           _sendLayout();
         },
-        onAdFailedToLoad: (ad, error) => ad.dispose(),
+        onAdFailedToLoad: (ad, error) {
+          // nieudane odświeżenie: zostaje baner, który już widać
+          if (_bannerLoaded) return;
+          ad.dispose();
+          _banner = null;
+          // brak reklamy lub internetu: próba ponownie za minutę
+          Timer(const Duration(seconds: 60), () {
+            if (mounted && !_bannerLoaded) _loadBanner();
+          });
+        },
       ),
     );
     _banner = banner;
