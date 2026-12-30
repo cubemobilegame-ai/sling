@@ -68,7 +68,15 @@ A cozinha da vovó, um museu, um navio pirata, uma estação espacial… Cada lu
 Pense antes de atirar: corte a corda e o lustre despenca na mesa. Acerte a prateleira certa e tudo vem abaixo. Um bom tiro vale mais que três ao acaso.""",
  ["320 fases em 32 lugares, da confeitaria à casa mal-assombrada", "Física 3D de verdade: o vidro estilhaça, prateleiras cedem, torres caem", "9 tipos de bolas: saltitante, tripla, pesada, bomba, ímã, raio, tornado e até uma galinha", "6 estilingues com poderes próprios", "Reações em cadeia que aumentam a conta", "Um giro grátis da roleta por dia", "Controle com um dedo, perfeito para uma pausa", "Jogue offline"],
  "Que bagunça você faz com três bolas?")
-T["pt-PT"] = dict(T["pt-BR"], keywords="fisga,destruir,física,3d,pontaria,bola,partir,relaxante,offline,caos,confusão,jogo", desc=T["pt-BR"]["desc"].replace("um estilingue", "uma fisga").replace("6 estilingues", "6 fisgas").replace("Você tem", "Tens").replace("da vovó", "da avó").replace("você faz", "fazes").replace("que puder", "que puderes").replace("fases", "níveis"), promo=T["pt-BR"]["promo"].replace("Um estilingue", "Uma fisga"))
+add("pt-PT", "Aponta. Dispara. Ups!", "fisga,destruir,física,3d,pontaria,bola,partir,relaxante,offline,caos,confusão,jogo",
+ "Uma fisga, três bolas e uma sala cheia de coisas frágeis. Puxa, larga e vê a reação em cadeia!",
+ """Puxa. Larga. Ups!
+
+A cozinha da avó, um museu, um navio pirata, uma estação espacial… Cada lugar está cheio de coisas que estão mesmo a pedir para serem partidas. Tens três bolas e uma fisga. Causa o maior estrago que conseguires!
+
+Pensa antes de disparar: corta a corda e o candeeiro cai em cima da mesa. Acerta na prateleira certa e vem tudo abaixo. Um bom tiro vale mais do que três ao acaso.""",
+ ["320 níveis em 32 lugares, da pastelaria à casa assombrada", "Física 3D a sério: o vidro estilhaça, as prateleiras cedem, as torres caem", "9 tipos de bolas: saltitona, tripla, pesada, bomba, íman, relâmpago, tornado e até uma galinha", "6 fisgas com poderes próprios", "Reações em cadeia que fazem subir a conta", "Uma volta grátis na roda da sorte todos os dias", "Joga-se com um dedo, ideal para uma pausa", "Joga offline"],
+ "Que confusão consegues armar com três bolas?")
 add("nl-NL", "Mik. Schiet. Oeps!", "katapult,slopen,kapot,fysica,3d,mikken,bal,ontspannen,offline,chaos,behendigheid,spel",
  "Eén katapult, drie ballen en een kamer vol breekbare spullen. Trek, laat los en geniet van de kettingreactie!",
  """Trek. Laat los. Oeps!
