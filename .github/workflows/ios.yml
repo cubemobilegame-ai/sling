@@ -21,6 +21,7 @@ jobs:
     runs-on: macos-15
     timeout-minutes: 90
     env:
+      BEZ_ZRZUTOW: 'true'
       TEAM_ID: QSZS4P7LQB
       MARKETING_VERSION: ${{ inputs.wersja || '1.0.0' }}
       ASC_ISSUER_ID: ${{ secrets.ASC_ISSUER_ID }}
